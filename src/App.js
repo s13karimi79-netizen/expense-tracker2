@@ -1,25 +1,18 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react';
+import { AppProvider } from './context/AppContext';
+import TransactionForm from './components/TransactionForm';
+import TransactionList from './components/TransactionList';
+import BalanceCard from './components/BalanceCard';
 
-function App() {
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <AppProvider>
+      <div className="min-h-screen flex flex-col items-center p-8">
+        <h1 className="text-3xl font-bold mb-6 text-blue-700">💰 Expense Tracker</h1>
+        <BalanceCard />
+        <TransactionForm />
+        <TransactionList />
+      </div>
+    </AppProvider>
   );
 }
-
-export default App;
